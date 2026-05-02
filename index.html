@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartesia — Global Financial Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #ffffff;
+    --gray-100: #f5f5f5;
+    --gray-200: #e8e8e8;
+    --gray-400: #9a9a9a;
+    --gray-600: #555555;
+    --accent: #d4a853;
+    --accent-light: #f0d080;
+    --navy: #0d1b35;
+    --text: #1a1a1a;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── LANG TOGGLE ── */
+  .lang-bar {
+    background: var(--black);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 8px 40px;
+    gap: 4px;
+  }
+  .lang-btn {
+    background: none;
+    border: 1px solid transparent;
+    color: var(--gray-400);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all .25s;
+  }
+  .lang-btn.active, .lang-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.96);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 68px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: transform .4s;
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  /* Cartesia pixel-C logo */
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 2px;
+  }
+  .logo-icon .px {
+    background: var(--white);
+    border-radius: 1px;
+  }
+  .logo-icon .px.off { background: transparent; }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 400;
+    transition: color .2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--accent);
+    transition: width .3s;
+  }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .btn-ghost {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all .25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--white); }
+  .btn-primary {
+    background: var(--accent);
+    border: none;
+    color: var(--black);
+    padding: 8px 22px;
+    border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .25s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--black);
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 80px 80px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.12) 0%, transparent 70%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: 30%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,0.06) 0%, transparent 70%);
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,168,83,0.12);
+    border: 1px solid rgba(212,168,83,0.3);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp .8s .2s forwards;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 2s infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 80px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.08;
+    max-width: 750px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp .9s .35s forwards;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+    opacity: 0;
+    animation: fadeUp .9s .5s forwards;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    opacity: 0;
+    animation: fadeUp .9s .65s forwards;
+  }
+  .btn-hero {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    padding: 15px 36px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .3s;
+    text-decoration: none;
+  }
+  .btn-hero:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212,168,83,0.4); }
+  .btn-hero-ghost {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 15px 36px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all .3s;
+    text-decoration: none;
+  }
+  .btn-hero-ghost:hover { border-color: var(--white); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    opacity: 0;
+    animation: fadeUp .9s .8s forwards;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .stat-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--gray-100);
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    overflow: hidden;
+  }
+  .trust-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    white-space: nowrap;
+  }
+  .trust-track {
+    display: flex;
+    gap: 48px;
+    animation: scroll-x 22s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes scroll-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .trust-item {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-600);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .trust-item::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 10px;
+  }
+
+  /* ── SECTION SHARED ── */
+  section { padding: 100px 80px; }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .section-sub {
+    font-size: 17px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    max-width: 520px;
+    margin-bottom: 56px;
+  }
+
+  /* ── FEATURES GRID ── */
+  .features-section { background: var(--white); }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .feature-card {
+    background: var(--gray-100);
+    border-radius: 16px;
+    padding: 40px 36px;
+    transition: all .35s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-light));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .35s;
+  }
+  .feature-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.08); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon {
+    width: 52px; height: 52px;
+    background: var(--black);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    font-size: 22px;
+  }
+  .feature-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .feature-card p {
+    font-size: 14px;
+    color: var(--gray-600);
+    line-height: 1.7;
+  }
+
+  /* ── HOW IT WORKS ── */
+  .how-section { background: var(--black); color: var(--white); }
+  .how-section .section-title { color: var(--white); }
+  .how-section .section-sub { color: rgba(255,255,255,0.5); }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 60px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .step {
+    padding: 48px 36px;
+    background: rgba(255,255,255,0.02);
+    transition: background .3s;
+    position: relative;
+  }
+  .step:hover { background: rgba(212,168,83,0.06); }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(212,168,83,0.15);
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+  .step h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .step p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.7;
+  }
+
+  /* ── SOLUTIONS ── */
+  .solutions-section { background: var(--white); }
+  .solutions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 60px;
+  }
+  .solution-card {
+    border: 1px solid var(--gray-200);
+    border-radius: 20px;
+    padding: 48px 44px;
+    transition: all .35s;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-card.featured {
+    background: var(--black);
+    border-color: var(--black);
+    color: var(--white);
+  }
+  .solution-card:not(.featured):hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(0,0,0,0.06);
+  }
+  .solution-card.featured:hover { transform: translateY(-4px); }
+  .sol-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+  }
+  .solution-card.featured .sol-tag { background: rgba(212,168,83,0.2); color: var(--accent); }
+  .solution-card:not(.featured) .sol-tag { background: var(--gray-100); color: var(--gray-600); }
+  .solution-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .solution-card.featured h3 { color: var(--white); }
+  .solution-card p { font-size: 15px; color: var(--gray-600); line-height: 1.7; margin-bottom: 32px; }
+  .solution-card.featured p { color: rgba(255,255,255,0.55); }
+  .sol-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap .25s;
+  }
+  .sol-link:hover { gap: 10px; }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial-section {
+    background: linear-gradient(135deg, var(--navy) 0%, #0a1525 100%);
+    padding: 100px 80px;
+    text-align: center;
+  }
+  .testimonial-section .section-title { color: var(--white); max-width: 100%; }
+  .testimonial-section .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 60px; }
+  .testimonials-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .tcard {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 36px 32px;
+    text-align: left;
+    transition: all .3s;
+  }
+  .tcard:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .tcard-quote { font-size: 15px; color: rgba(255,255,255,0.7); line-height: 1.7; margin-bottom: 24px; }
+  .tcard-author { display: flex; align-items: center; gap: 12px; }
+  .tcard-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--black);
+  }
+  .tcard-name { font-size: 14px; font-weight: 600; color: var(--white); }
+  .tcard-role { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--black);
+    padding: 120px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 800px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(212,168,83,0.08) 0%, transparent 70%);
+  }
+  .cta-section .section-title { color: var(--white); max-width: 100%; text-align: center; }
+  .cta-section .section-sub { color: rgba(255,255,255,0.5); margin: 0 auto 48px; text-align: center; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #040404;
+    color: rgba(255,255,255,0.5);
+    padding: 72px 80px 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 16px; max-width: 280px; }
+  .footer-col h5 {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block;
+    color: rgba(255,255,255,0.45);
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 10px;
+    transition: color .2s;
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+  }
+  .footer-bottom-links { display: flex; gap: 24px; }
+  .footer-bottom-links a { color: rgba(255,255,255,0.35); text-decoration: none; transition: color .2s; }
+  .footer-bottom-links a:hover { color: var(--white); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── FLOATING NAV INDICATOR ── */
+  .scroll-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 200;
+    transition: width .1s;
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 60px 24px; }
+    .hero-stats { flex-wrap: wrap; gap: 28px; }
+    section { padding: 64px 24px; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .solutions-grid { grid-template-columns: 1fr; }
+    .testimonials-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .trust-bar { padding: 16px 24px; }
+    .cta-section { padding: 80px 24px; }
+    footer { padding: 60px 24px 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- Lang Bar -->
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')" id="btn-en">EN</button>
+  <button class="lang-btn" onclick="setLang('zh')" id="btn-zh">中文</button>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <!-- Pixel-C logo: 5×5 grid mimicking the Cartesia mark -->
+    <div class="logo-icon">
+      <div class="px off"></div><div class="px"></div><div class="px"></div><div class="px off"></div><div class="px off"></div>
+      <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px"></div><div class="px off"></div>
+      <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px off"></div><div class="px off"></div>
+      <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px"></div><div class="px off"></div>
+      <div class="px off"></div><div class="px"></div><div class="px"></div><div class="px off"></div><div class="px off"></div>
+    </div>
+    <span class="logo-text">Cartesia</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features" data-en="Solutions" data-zh="解决方案">Solutions</a></li>
+    <li><a href="#how" data-en="How It Works" data-zh="如何运作">How It Works</a></li>
+    <li><a href="#testimonials" data-en="Clients" data-zh="客户">Clients</a></li>
+    <li><a href="#cta" data-en="Pricing" data-zh="价格">Pricing</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a class="btn-ghost" href="#" data-en="Log In" data-zh="登录">Log In</a>
+    <a class="btn-primary" href="#" data-en="Get Started" data-zh="立即开始">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge" data-en="🌐 Trusted by 1.5M+ Businesses Worldwide" data-zh="🌐 全球超过150万家企业信赖">
+    🌐 Trusted by 1.5M+ Businesses Worldwide
+  </div>
+  <h1 data-en="Global Payments,<br><em>Without Borders</em>" data-zh="全球支付，<br><em>无界畅行</em>">
+    Global Payments,<br><em>Without Borders</em>
+  </h1>
+  <p data-en="Send, receive, and manage money across 200+ countries. Multi-currency accounts, competitive FX rates, and enterprise-grade security — all in one platform." data-zh="在200多个国家发送、接收和管理资金。多币种账户、有竞争力的汇率和企业级安全保障——一站式平台。">
+    Send, receive, and manage money across 200+ countries. Multi-currency accounts, competitive FX rates, and enterprise-grade security — all in one platform.
+  </p>
+  <div class="hero-ctas">
+    <a class="btn-hero" href="#" data-en="Open Free Account" data-zh="免费开户">Open Free Account</a>
+    <a class="btn-hero-ghost" href="#how" data-en="See How It Works" data-zh="了解运作方式">See How It Works</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">200+</span>
+      <span class="stat-label" data-en="Countries Supported" data-zh="支持国家">Countries Supported</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">40+</span>
+      <span class="stat-label" data-en="Currencies" data-zh="货币种类">Currencies</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">$12B+</span>
+      <span class="stat-label" data-en="Processed Annually" data-zh="年处理金额">Processed Annually</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">24/7</span>
+      <span class="stat-label" data-en="Support Available" data-zh="全天候支持">Support Available</span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <span class="trust-label" data-en="Trusted by" data-zh="受信于">Trusted by</span>
+  <div style="overflow:hidden;flex:1;display:flex">
+    <div class="trust-track">
+      <span class="trust-item">Alibaba</span>
+      <span class="trust-item">Shopify</span>
+      <span class="trust-item">Amazon Sellers</span>
+      <span class="trust-item">1688.com</span>
+      <span class="trust-item">Lazada</span>
+      <span class="trust-item">Tokopedia</span>
+      <span class="trust-item">Grab</span>
+      <span class="trust-item">Shopee</span>
+      <span class="trust-item">TikTok Shop</span>
+      <span class="trust-item">Alibaba</span>
+      <span class="trust-item">Shopify</span>
+      <span class="trust-item">Amazon Sellers</span>
+      <span class="trust-item">1688.com</span>
+      <span class="trust-item">Lazada</span>
+      <span class="trust-item">Tokopedia</span>
+      <span class="trust-item">Grab</span>
+      <span class="trust-item">Shopee</span>
+      <span class="trust-item">TikTok Shop</span>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section reveal" id="features">
+  <div class="section-tag" data-en="Our Solutions" data-zh="我们的解决方案">Our Solutions</div>
+  <h2 class="section-title" data-en="Everything Your Business Needs" data-zh="您的业务所需一切">Everything Your Business Needs</h2>
+  <p class="section-sub" data-en="From cross-border payments to FX hedging, Cartesia has the tools to help your business scale globally." data-zh="从跨境支付到外汇对冲，Cartesia拥有帮助您的业务全球化扩张的工具。">
+    From cross-border payments to FX hedging, Cartesia has the tools to help your business scale globally.
+  </p>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">💸</div>
+      <h3 data-en="Send Payments" data-zh="发送付款">Send Payments</h3>
+      <p data-en="Transfer funds to suppliers and partners in 200+ countries with same-day processing and low fees." data-zh="以当天处理和低费用将资金转至200多个国家的供应商和合作伙伴。">Transfer funds to suppliers and partners in 200+ countries with same-day processing and low fees.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📥</div>
+      <h3 data-en="Receive Payments" data-zh="收款">Receive Payments</h3>
+      <p data-en="Get paid in 40+ currencies with local bank accounts in key markets. Convert at the best rates." data-zh="通过主要市场的本地银行账户以40多种货币收款。以最优汇率进行兑换。">Get paid in 40+ currencies with local bank accounts in key markets. Convert at the best rates.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <h3 data-en="FX Management" data-zh="外汇管理">FX Management</h3>
+      <p data-en="Lock in exchange rates for up to 24 months. Protect your margins against currency volatility." data-zh="锁定最长24个月的汇率。保护您的利润免受货币波动影响。">Lock in exchange rates for up to 24 months. Protect your margins against currency volatility.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">💳</div>
+      <h3 data-en="Virtual Cards" data-zh="虚拟卡">Virtual Cards</h3>
+      <p data-en="Issue multi-currency virtual cards for team spend. Track and control expenses in real time." data-zh="为团队开支发行多币种虚拟卡。实时跟踪和控制费用。">Issue multi-currency virtual cards for team spend. Track and control expenses in real time.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔗</div>
+      <h3 data-en="API Integration" data-zh="API集成">API Integration</h3>
+      <p data-en="Connect Cartesia to your existing systems. Robust API with full documentation and SDKs." data-zh="将Cartesia连接到您现有的系统。强大的API，配有完整文档和SDK。">Connect Cartesia to your existing systems. Robust API with full documentation and SDKs.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🛡️</div>
+      <h3 data-en="Enterprise Security" data-zh="企业级安全">Enterprise Security</h3>
+      <p data-en="Bank-grade encryption, 2FA, and compliance with global financial regulations including AML & KYC." data-zh="银行级加密、双重认证，以及符合全球金融法规包括反洗钱和KYC要求。">Bank-grade encryption, 2FA, and compliance with global financial regulations including AML & KYC.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section reveal" id="how">
+  <div class="section-tag" data-en="How It Works" data-zh="运作方式">How It Works</div>
+  <h2 class="section-title" data-en="Up and Running in Minutes" data-zh="几分钟内即可启动运行">Up and Running in Minutes</h2>
+  <p class="section-sub" data-en="A streamlined onboarding process designed for businesses of all sizes." data-zh="专为各种规模企业设计的流畅入职流程。">A streamlined onboarding process designed for businesses of all sizes.</p>
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h4 data-en="Create Account" data-zh="创建账户">Create Account</h4>
+      <p data-en="Sign up in minutes. Provide basic business information and verify your identity." data-zh="几分钟内完成注册。提供基本业务信息并验证您的身份。">Sign up in minutes. Provide basic business information and verify your identity.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h4 data-en="Add Funds" data-zh="添加资金">Add Funds</h4>
+      <p data-en="Deposit in your local currency. Funds are available instantly for cross-border transfers." data-zh="以您的本地货币存款。资金可立即用于跨境转账。">Deposit in your local currency. Funds are available instantly for cross-border transfers.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h4 data-en="Send or Receive" data-zh="发送或接收">Send or Receive</h4>
+      <p data-en="Transfer to 200+ countries or collect payments using your local receiving accounts." data-zh="向200多个国家转账，或使用您的本地收款账户收款。">Transfer to 200+ countries or collect payments using your local receiving accounts.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <h4 data-en="Track & Manage" data-zh="跟踪与管理">Track & Manage</h4>
+      <p data-en="Full visibility into all transactions, FX rates, and team spending from one dashboard." data-zh="从一个仪表板全面了解所有交易、外汇汇率和团队支出。">Full visibility into all transactions, FX rates, and team spending from one dashboard.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section class="solutions-section reveal" id="solutions">
+  <div class="section-tag" data-en="Use Cases" data-zh="使用场景">Use Cases</div>
+  <h2 class="section-title" data-en="Built for Every Business" data-zh="为每种业务而生">Built for Every Business</h2>
+  <p class="section-sub" data-en="Whether you import, export, or sell online — Cartesia adapts to your needs." data-zh="无论您是进口商、出口商还是线上卖家，Cartesia都能适应您的需求。">Whether you import, export, or sell online — Cartesia adapts to your needs.</p>
+  <div class="solutions-grid">
+    <div class="solution-card featured reveal">
+      <span class="sol-tag" data-en="Most Popular" data-zh="最受欢迎">Most Popular</span>
+      <h3 data-en="E-Commerce Sellers" data-zh="电商卖家">E-Commerce Sellers</h3>
+      <p data-en="Collect marketplace payouts from Amazon, Shopee, Tokopedia and more. Pay suppliers in China seamlessly with no hidden fees." data-zh="从Amazon、Shopee、Tokopedia等平台收款。无隐藏费用，无缝支付中国供应商。">Collect marketplace payouts from Amazon, Shopee, Tokopedia and more. Pay suppliers in China seamlessly with no hidden fees.</p>
+      <a class="sol-link" href="#" data-en="Learn More →" data-zh="了解更多 →">Learn More →</a>
+    </div>
+    <div class="solution-card reveal">
+      <span class="sol-tag" data-en="Importers & Exporters" data-zh="进出口商">Importers & Exporters</span>
+      <h3 data-en="Trade Finance Made Simple" data-zh="简化贸易融资">Trade Finance Made Simple</h3>
+      <p data-en="Hedge currency risk, lock forward rates, and manage trade settlements with precision and speed." data-zh="对冲货币风险，锁定远期汇率，精准快速地管理贸易结算。">Hedge currency risk, lock forward rates, and manage trade settlements with precision and speed.</p>
+      <a class="sol-link" href="#" data-en="Explore →" data-zh="探索 →">Explore →</a>
+    </div>
+    <div class="solution-card reveal">
+      <span class="sol-tag" data-en="Freelancers" data-zh="自由职业者">Freelancers</span>
+      <h3 data-en="Get Paid Globally" data-zh="全球收款">Get Paid Globally</h3>
+      <p data-en="Receive client payments from any country directly to your Cartesia multi-currency account." data-zh="从任何国家接收客户付款，直接汇入您的Cartesia多币种账户。">Receive client payments from any country directly to your Cartesia multi-currency account.</p>
+      <a class="sol-link" href="#" data-en="Explore →" data-zh="探索 →">Explore →</a>
+    </div>
+    <div class="solution-card reveal">
+      <span class="sol-tag" data-en="Enterprise" data-zh="企业">Enterprise</span>
+      <h3 data-en="Custom Enterprise Solutions" data-zh="定制企业解决方案">Custom Enterprise Solutions</h3>
+      <p data-en="Dedicated account managers, custom API limits, and tailored FX solutions for large-volume businesses." data-zh="专属客户经理、自定义API限额以及为大批量企业量身定制的外汇解决方案。">Dedicated account managers, custom API limits, and tailored FX solutions for large-volume businesses.</p>
+      <a class="sol-link" href="#" data-en="Contact Sales →" data-zh="联系销售 →">Contact Sales →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonial-section reveal" id="testimonials">
+  <div class="section-tag" data-en="What Our Clients Say" data-zh="客户评价">What Our Clients Say</div>
+  <h2 class="section-title" data-en="Trusted Around the World" data-zh="全球信赖">Trusted Around the World</h2>
+  <p class="section-sub" data-en="Join over 1.5 million businesses who rely on Cartesia for their international payments." data-zh="加入超过150万家依赖Cartesia进行国际支付的企业。">Join over 1.5 million businesses who rely on Cartesia for their international payments.</p>
+  <div class="testimonials-row">
+    <div class="tcard reveal">
+      <p class="tcard-quote" data-en='"Cartesia cut our China supplier payment time from 5 days to same-day. Game changer for our supply chain."' data-zh='"Cartesia将我们的中国供应商付款时间从5天缩短至当天。彻底改变了我们的供应链。"'>
+        "Cartesia cut our China supplier payment time from 5 days to same-day. Game changer for our supply chain."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:var(--accent)">R</div>
+        <div>
+          <div class="tcard-name">Rafi Santoso</div>
+          <div class="tcard-role" data-en="Founder, Jakarta Imports Co." data-zh="创始人，雅加达进口公司">Founder, Jakarta Imports Co.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p class="tcard-quote" data-en='"The FX lock feature saved us $80,000 last quarter. Finally a platform that understands FX risk."' data-zh='"外汇锁定功能上季度为我们节省了8万美元。终于有了一个真正懂汇率风险的平台。"'>
+        "The FX lock feature saved us $80,000 last quarter. Finally a platform that understands FX risk."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:#6ec3f4">L</div>
+        <div>
+          <div class="tcard-name">Li Mei</div>
+          <div class="tcard-role" data-en="CFO, ShangTech Solutions" data-zh="首席财务官，上技科技">CFO, ShangTech Solutions</div>
+        </div>
+      </div>
+    </div>
+    <div class="tcard reveal">
+      <p class="tcard-quote" data-en='"We collect Shopee payouts in SGD and USD from one dashboard. Cartesia made expanding to SEA effortless."' data-zh='"我们在一个仪表板上收取新加坡元和美元的Shopee收益。Cartesia让进军东南亚变得轻而易举。"'>
+        "We collect Shopee payouts in SGD and USD from one dashboard. Cartesia made expanding to SEA effortless."
+      </p>
+      <div class="tcard-author">
+        <div class="tcard-avatar" style="background:#a8d8a8">A</div>
+        <div>
+          <div class="tcard-name">Aisha Rahman</div>
+          <div class="tcard-role" data-en="CEO, NusaBrand Online" data-zh="首席执行官，NusaBrand">CEO, NusaBrand Online</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="cta">
+  <div class="section-tag" data-en="Get Started Today" data-zh="立即开始">Get Started Today</div>
+  <h2 class="section-title" data-en="Ready to Go Global?" data-zh="准备好走向全球了吗？">Ready to Go Global?</h2>
+  <p class="section-sub" data-en="Open your free Cartesia account in minutes. No setup fees. No monthly fees. Just powerful global payments." data-zh="几分钟内开设您的免费Cartesia账户。无开户费。无月费。只是强大的全球支付。">Open your free Cartesia account in minutes. No setup fees. No monthly fees. Just powerful global payments.</p>
+  <div class="cta-btns">
+    <a class="btn-hero" href="#" data-en="Open Free Account" data-zh="免费开户">Open Free Account</a>
+    <a class="btn-hero-ghost" href="#" data-en="Talk to Sales" data-zh="联系销售">Talk to Sales</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:inline-flex">
+        <div class="logo-icon">
+          <div class="px off"></div><div class="px"></div><div class="px"></div><div class="px off"></div><div class="px off"></div>
+          <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px"></div><div class="px off"></div>
+          <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px off"></div><div class="px off"></div>
+          <div class="px"></div><div class="px off"></div><div class="px off"></div><div class="px"></div><div class="px off"></div>
+          <div class="px off"></div><div class="px"></div><div class="px"></div><div class="px off"></div><div class="px off"></div>
+        </div>
+        <span class="logo-text">Cartesia</span>
+      </div>
+      <p data-en="Your trusted partner for global payments, FX management, and cross-border business since 2015." data-zh="自2015年以来，您在全球支付、外汇管理和跨境业务方面值得信赖的合作伙伴。">
+        Your trusted partner for global payments, FX management, and cross-border business since 2015.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Products" data-zh="产品">Products</h5>
+      <a href="#" data-en="Send Payments" data-zh="发送付款">Send Payments</a>
+      <a href="#" data-en="Receive Payments" data-zh="收款">Receive Payments</a>
+      <a href="#" data-en="Virtual Cards" data-zh="虚拟卡">Virtual Cards</a>
+      <a href="#" data-en="FX Hedging" data-zh="外汇对冲">FX Hedging</a>
+      <a href="#" data-en="API Access" data-zh="API访问">API Access</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Solutions" data-zh="解决方案">Solutions</h5>
+      <a href="#" data-en="E-Commerce" data-zh="电商">E-Commerce</a>
+      <a href="#" data-en="Importers" data-zh="进口商">Importers</a>
+      <a href="#" data-en="Exporters" data-zh="出口商">Exporters</a>
+      <a href="#" data-en="Freelancers" data-zh="自由职业者">Freelancers</a>
+      <a href="#" data-en="Enterprise" data-zh="企业">Enterprise</a>
+    </div>
+    <div class="footer-col">
+      <h5 data-en="Company" data-zh="公司">Company</h5>
+      <a href="#" data-en="About Us" data-zh="关于我们">About Us</a>
+      <a href="#" data-en="Careers" data-zh="职业">Careers</a>
+      <a href="#" data-en="Press" data-zh="新闻">Press</a>
+      <a href="#" data-en="Help Center" data-zh="帮助中心">Help Center</a>
+      <a href="#" data-en="Contact" data-zh="联系我们">Contact</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span data-en="© 2026 Cartesia Financial Ltd. All rights reserved." data-zh="© 2026 Cartesia金融有限公司。版权所有。">© 2026 Cartesia Financial Ltd. All rights reserved.</span>
+    <div class="footer-bottom-links">
+      <a href="#" data-en="Privacy Policy" data-zh="隐私政策">Privacy Policy</a>
+      <a href="#" data-en="Terms of Service" data-zh="服务条款">Terms of Service</a>
+      <a href="#" data-en="Cookie Policy" data-zh="Cookie政策">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── LANGUAGE TOGGLE ──
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const key = lang === 'zh' ? 'zh' : 'en';
+    const val = el.getAttribute('data-' + key);
+    if (val) {
+      if (el.tagName === 'INPUT' || el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'SPAN' || el.tagName === 'DIV') {
+        // preserve children for elements that have them (like hero h1 with <em>)
+        if (el.children.length === 0) el.textContent = val;
+        else el.innerHTML = val;
+      } else {
+        el.innerHTML = val;
+      }
+    }
+  });
+}
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── SCROLL PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight) * 100;
+  document.getElementById('scrollProgress').style.width = pct + '%';
+});
+</script>
+</body>
+</html>
